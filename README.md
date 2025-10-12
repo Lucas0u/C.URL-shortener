@@ -19,9 +19,7 @@ O sistema possui autenticação completa com login e criação de contas, além 
 - PostgreSQL  
 - TailwindCSS  
 
-[Assista ao vídeo do redirecionamento](app/demo/Curl_Funcionamento_LinkOriginal.mp4)
+## Demonstração do funcionamento
 
-<video width="480" controls>
-  <source src="app/demo/Curl_Funcionamento_LinkOriginal.mp4" type="video/mp4">
-  Seu navegador não suporta o elemento de vídeo.
-</video>
+![Demonstração do Curl](app/demo/Curl_Funcionamento.gif)
+
