@@ -4,9 +4,10 @@ class User < ApplicationRecord
   has_many :links, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  validates :email_address, presence: true, uniqueness: { case_sensitive: false, message: "já está em uso" }
 end
 
-
-
+# Usuário de teste:
 #  email: teste@teste.com
 #  password: 123456

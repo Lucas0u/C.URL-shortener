@@ -10,6 +10,7 @@ class UsersController < ApplicationController
       session[:user_id] = @user.id
       redirect_to root_url, notice: "Conta criada com sucesso!"
     else
+      flash.now[:alert] = @user.errors.full_messages.join(", ")
       render :new
     end
   end
