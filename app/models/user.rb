@@ -1,0 +1,12 @@
+class User < ApplicationRecord
+  has_secure_password
+  has_many :sessions, dependent: :destroy
+  has_many :links, dependent: :destroy
+
+  normalizes :email_address, with: ->(e) { e.strip.downcase }
+end
+
+
+
+#  email: teste@teste.com
+#  password: 123456

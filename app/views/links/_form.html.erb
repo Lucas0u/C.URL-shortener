@@ -1,0 +1,33 @@
+<%= form_with(model: link, local: true, html: { class: "space-y-4" }) do |f| %>
+  <% if link.errors.any? %>
+    <div class="p-3 border border-red-500 text-red-700 rounded-lg bg-red-50 text-sm">
+      <h2 class="font-bold mb-2">Erros:</h2>
+      <ul class="list-disc list-inside space-y-1">
+        <% link.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+
+  <div>
+    <%= f.label :original_url, "URL Original", class: "block font-semibold text-gray-700 mb-1" %>
+    <%= f.text_field :original_url, 
+      type: "url",    
+      required: true,       
+      placeholder: "https://exemplo.com",
+      class: "w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" %>
+
+    <% if link.errors[:original_url].any? %>
+      <p class="text-red-600 text-sm mt-1"><%= link.errors[:original_url].first %></p>
+    <% end %>
+  </div>
+
+  <div class="flex justify-end">
+  <%= f.submit "Criar Link", 
+    class: "bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition duration-200",
+    style: "cursor: pointer;" %>
+</div>
+
+<% end %>

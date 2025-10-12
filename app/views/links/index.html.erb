@@ -1,0 +1,75 @@
+<nav style="background-color: #000000;" class="px-6 py-4 mb-4 flex justify-between items-center shadow-md">
+  
+  
+  <div class="flex-1 flex justify-center">
+      <%= image_tag "curl-logo.png", alt: "Logo", class: "", style: "height: 80px; width: auto;" %>
+  </div>
+
+  <ul class="flex items-center space-x-4">
+    <%# <li><a href="/profile" class="text-white hover:text-blue-200 transition-colors duration-200">Perfil</a></li> %>
+    
+   <%= button_to "Sair",
+    session_path,
+    method: :delete,
+    onclick: "return confirm('Tem certeza que deseja excluir?')",
+    style: "color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: background-color 0.3s;",
+    onmouseover: "this.style.backgroundColor='#b91c1c'",
+    onmouseout: "this.style.backgroundColor='#000000'" %>
+
+  </ul>
+</nav>
+
+<div class="py-10 px-6">
+
+  <div class="flex justify-between items-center max-w-5xl mx-auto mb-8">
+    <h1 class="text-2xl font-bold text-gray-800">Meus Links</h1>
+    <%= link_to "Criar Novo Link",
+        new_link_path,
+        class: "bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition duration-200 shadow-md hover:shadow-lg" %>
+  </div>
+
+  <div class="overflow-x-auto max-w-5xl mx-auto bg-white shadow-md rounded-lg">
+    <table class="min-w-full border-collapse">
+      <thead class="bg-blue-100 text-gray-800 border-b">
+        <tr>
+          <th class="py-3 px-4 text-left font-semibold">URL Original</th>
+          <th class="py-3 px-4 text-left font-semibold">URL Encurtada</th>
+          <th class="py-3 px-4 text-center font-semibold w-40">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @links.each do |link| %>
+          <tr class="border-b hover:bg-gray-50 transition duration-150">
+
+            <td class="py-3 px-4 text-sm text-gray-700 max-w-sm truncate" title="<%= link.original_url %>">
+              <%= link.original_url %>
+            </td>
+
+            <td class="py-3 px-4 text-sm text-blue-600 font-medium truncate" title="<%= short_url(link.code) %>">
+              <%= link_to short_url(link.code), short_path(link.code), target: "_blank", class: "hover:underline" %>
+            </td>
+
+            <td class="py-3 px-4 text-center">
+              <div class="flex justify-center space-x-2">
+                <%= button_to "Excluir",
+                  link,
+                  method: :delete,
+                  class: "bg-red-600 hover:bg-red-700 text-white py-1 px-3 rounded text-sm font-semibold transition duration-200",
+                  data: { turbo: false }, 
+                  onclick: "return confirm('Tem certeza que deseja excluir?');" %>
+
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+      <% if @links.empty? %>
+        <p class="text-center py-6 text-gray-500">Nenhum link criado ainda.</p>
+      <% end %>
+  </div>
+
+</div>
+
